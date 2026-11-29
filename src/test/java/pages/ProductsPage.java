@@ -3,13 +3,13 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-public class ProductsPage {
-    WebDriver driver;
-
-    private final By titleLocator = By.className("title");
+public class ProductsPage extends BasePage {
+    private final By titleLocator = By.cssSelector(DATA_TEST_PATTERN.formatted("title"));
+    private final By productAddedCartLocator = By.cssSelector("[data-test*='add-to-cart']");
+    private final By cartCountLocator = By.cssSelector(DATA_TEST_PATTERN.formatted("shopping-cart-badge"));
 
     public ProductsPage(WebDriver driver) {
-        this.driver = driver;
+        super(driver);
     }
 
     public boolean titleIsVisible() {
@@ -22,5 +22,17 @@ public class ProductsPage {
 
     public String getCurrentUrl() {
         return driver.getCurrentUrl();
+    }
+
+    public void productAddedCart(){
+        driver.findElement(productAddedCartLocator).click();
+    }
+
+    public String getCartCountValue(){
+        return driver.findElement(cartCountLocator).getText();
+    }
+
+    public boolean cartCountIsVisible(){
+        return driver.findElement(cartCountLocator).isDisplayed();
     }
 }
