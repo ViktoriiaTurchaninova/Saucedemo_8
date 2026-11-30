@@ -5,7 +5,7 @@ import org.openqa.selenium.WebDriver;
 
 public class ProductsPage extends BasePage {
     private final By titleLocator = By.cssSelector(DATA_TEST_PATTERN.formatted("title"));
-    private final By productAddedCartLocator = By.cssSelector("[data-test*='add-to-cart']");
+    private final By productAddedCartLocator = By.cssSelector(DATA_TEST_PATTERN.formatted("add-to-cart"));
     private final By cartCountLocator = By.cssSelector(DATA_TEST_PATTERN.formatted("shopping-cart-badge"));
 
     public ProductsPage(WebDriver driver) {
