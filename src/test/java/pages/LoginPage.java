@@ -3,24 +3,20 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-public class LoginPage {
-    WebDriver driver;
+import static pages.BasePage.BASE_URL;
 
-    private String url = "https://www.saucedemo.com";
-    public static final String STANDARD_USER = "standard_user";
-    public static final String LOCKED_OUT_USER = "locked_out_user";
-    public static final String PASSWORD = "secret_sauce";
-    private final By usernameLocator = By.id("user-name");
-    private final By passwordLocator = By.id("password");
-    private final By loginButtonLocator = By.id("login-button");
-    private final By errorMessageLocator = By.cssSelector("[data-test=error]");
+public class LoginPage extends BasePage {
+    private final By usernameLocator = By.cssSelector(DATA_TEST_PATTERN.formatted("username"));
+    private final By passwordLocator = By.cssSelector(String.format(DATA_TEST_PATTERN, "password"));
+    private final By loginButtonLocator = By.cssSelector(DATA_TEST_PATTERN.formatted("login-button"));
+    private final By errorMessageLocator = By.cssSelector(DATA_TEST_PATTERN.formatted("error"));
 
     public LoginPage(WebDriver driver) {
-        this.driver = driver;
+        super(driver);
     }
 
     public void open() {
-        driver.get(url);
+        driver.get(BASE_URL);
     }
 
     public void login(String username, String password) {
