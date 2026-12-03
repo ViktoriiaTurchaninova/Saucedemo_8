@@ -8,10 +8,11 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class ProductsTest extends BaseTest{
+public class ProductsTest extends BaseTest {
+
 
     @BeforeEach
-    public void loginUser(){
+    public void loginUser() {
         loginPage.open();
         loginPage.login("standard_user", "secret_sauce");
     }
@@ -19,19 +20,21 @@ public class ProductsTest extends BaseTest{
     @Test
     @DisplayName("Добавление 1 товара в корзину")
     @Tag("Positive")
-    public void addOneProductToCart(){
-        productsPage.productAddedCart();
-        assertTrue(productsPage.cartCountIsVisible());
-        assertEquals("1", productsPage.getCartCountValue(), "Счетчик добавленных товаров в корзину работает некорректно");
+    public void addOneProductToCartTest() {
+        productsPage.addProductToCart("Sauce Labs Backpack");
+        assertTrue(productsPage.cartCounterIsVisible());
+        assertEquals("rgba(226, 35, 26, 1)", productsPage.getCounterColor(), "Неверный цвет счетчика добавленных товаров");
+        assertEquals(1, productsPage.getCartCounterValue(), "Счетчик добавленных товаров в корзину работает некорректно");
     }
 
     @Test
-    @DisplayName("Добавление 2 товаров в корзину")
+    @DisplayName("Добавление всех товаров в корзину")
     @Tag("Positive")
-    public void addTwoProductsToCart(){
-        productsPage.productAddedCart();
-        productsPage.productAddedCart();
-        assertTrue(productsPage.cartCountIsVisible());
-        assertEquals("2", productsPage.getCartCountValue(), "Счетчик добавленных товаров в корзину работает некорректно");
+    public void addAllProductsToCartTest() {
+        for (String goods : goodsList) {
+            productsPage.addProductToCart(goods);
+        }
+        assertTrue(productsPage.cartCounterIsVisible());
+        assertEquals(goodsList.size(), productsPage.getCartCounterValue(), "Счетчик добавленных товаров в корзину работает некорректно");
     }
 }
