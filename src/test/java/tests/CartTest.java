@@ -7,19 +7,20 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static utils.TestData.*;
 
 public class CartTest extends BaseTest {
 
     @BeforeEach
     public void loginUser() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(STANDARD_USER, PASSWORD);
     }
 
     @Test
     @DisplayName("Проверка наличия всех добавленных товаров в корзину")
     @Tag("Positive")
-    public void addTwoProductsToCart() {
+    public void addAllProductsToCart() {
         for (String goods : goodsList) {
             productsPage.addProductToCart(goods);
         }
@@ -32,14 +33,31 @@ public class CartTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Проверка наличия кнопки Remove у каждого добавленного товара в корзину")
+    @Tag("Positive")
+    public void checkRemoveButtonForAllProductsTest() {
+        for (String goods : goodsList) {
+            productsPage.addProductToCart(goods);
+        }
+        productsPage.openCart();
+
+        for (String goods : goodsList) {
+            assertTrue(cartPage.removeButtonIsVisible(goods));
+        }
+    }
+
+    @Test
     @DisplayName("Проверка отображения и визуала кнопки Remove")
     @Tag("Positive")
     public void checkRemoveButtonTest() {
-        productsPage.addProductToCart("Sauce Labs Backpack");
+        productsPage.addProductToCart(PRODUCT_1);
+        productsPage.openCart();
 
-        assertTrue(cartPage.removeButtonIsVisible());
-        assertEquals("Remove", cartPage.getTextRemoveButton(), "Неверный текст кнопки Remove");
-        assertEquals("rgba(255, 255, 255, 1)", cartPage.getColorBackgroundRemoveButton(), "Неверный цвет заливки кнопки Remove");
-        assertEquals("0.8px solid rgb(226, 35, 26)", cartPage.getColorBorderRemoveButton(), "Неверный цвет границы кнопки Remove");
+        assertTrue(cartPage.removeButtonIsVisible(PRODUCT_1));
+        assertEquals("Remove", cartPage.getTextRemoveButton(PRODUCT_1), "Неверный текст кнопки Remove");
+        assertEquals("rgba(255, 255, 255, 1)", cartPage.getColorBackgroundRemoveButton(PRODUCT_1),
+                "Неверный цвет заливки кнопки Remove");
+        assertEquals("0.8px solid rgb(226, 35, 26)", cartPage.getColorBorderRemoveButton(PRODUCT_1),
+                "Неверный цвет границы кнопки Remove");
     }
 }

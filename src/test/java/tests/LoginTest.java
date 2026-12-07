@@ -6,6 +6,8 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static utils.TestData.PASSWORD;
+import static utils.TestData.STANDARD_USER;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class LoginTest extends BaseTest {
@@ -16,7 +18,7 @@ public class LoginTest extends BaseTest {
     @Tag("Positive")
     public void authorizationWithStandardValidUsernameTest() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(STANDARD_USER, PASSWORD);
         assertTrue(productsPage.titleIsVisible());
         assertEquals("Products", productsPage.getTitleText(), "Текст заголовка не совпадает с ожидаемым");
         assertTrue(productsPage.getCurrentUrl().contains("inventory.html"));

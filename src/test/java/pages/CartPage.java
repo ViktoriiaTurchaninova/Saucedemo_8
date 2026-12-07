@@ -3,14 +3,15 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class CartPage extends BasePage {
+    private final String REMOVE_BUTTON = "//*[text()='%s']//ancestor::div[@class='cart_item']//child::button[text()='Remove']";
     private final By namesProductsLocator = By.cssSelector(DATA_TEST_PATTERN.formatted("inventory-item-name"));
     private final By titleLocator = By.cssSelector(DATA_TEST_PATTERN.formatted("title"));
-    private final By removeButtonLocator = By.cssSelector("[data-test*='remove']");
 
     public CartPage(WebDriver driver) {
         super(driver);
@@ -38,19 +39,23 @@ public class CartPage extends BasePage {
         return driver.getCurrentUrl();
     }
 
-    public String getColorBorderRemoveButton() {
-        return driver.findElement(removeButtonLocator).getCssValue("border");
+    public String getColorBorderRemoveButton(String goodsName) {
+        By removeButton = By.xpath(REMOVE_BUTTON.formatted(goodsName));
+        return driver.findElement(removeButton).getCssValue("border");
     }
 
-    public String getColorBackgroundRemoveButton() {
-        return driver.findElement(removeButtonLocator).getCssValue("background-color");
+    public String getColorBackgroundRemoveButton(String goodsName) {
+        By removeButton = By.xpath(REMOVE_BUTTON.formatted(goodsName));
+        return driver.findElement(removeButton).getCssValue("background-color");
     }
 
-    public String getTextRemoveButton() {
-        return driver.findElement(removeButtonLocator).getText();
+    public String getTextRemoveButton(String goodsName) {
+        By removeButton = By.xpath(REMOVE_BUTTON.formatted(goodsName));
+        return driver.findElement(removeButton).getText();
     }
 
-    public boolean removeButtonIsVisible() {
-        return driver.findElement(removeButtonLocator).isDisplayed();
+    public boolean removeButtonIsVisible(String goodsName) {
+        By removeButton = By.xpath(REMOVE_BUTTON.formatted(goodsName));
+        return driver.findElement(removeButton).isDisplayed();
     }
 }

@@ -2,6 +2,7 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class ProductsPage extends BasePage {
     private static final String ADD_TO_CART =
@@ -15,6 +16,7 @@ public class ProductsPage extends BasePage {
     }
 
     public boolean titleIsVisible() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(titleLocator));
         return driver.findElement(titleLocator).isDisplayed();
     }
 

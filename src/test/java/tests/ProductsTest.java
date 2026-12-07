@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static utils.TestData.*;
 
 public class ProductsTest extends BaseTest {
 
@@ -14,14 +15,14 @@ public class ProductsTest extends BaseTest {
     @BeforeEach
     public void loginUser() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(STANDARD_USER, PASSWORD);
     }
 
     @Test
     @DisplayName("Добавление 1 товара в корзину")
     @Tag("Positive")
     public void addOneProductToCartTest() {
-        productsPage.addProductToCart("Sauce Labs Backpack");
+        productsPage.addProductToCart(PRODUCT_1);
         assertTrue(productsPage.cartCounterIsVisible());
         assertEquals("rgba(226, 35, 26, 1)", productsPage.getCounterColor(), "Неверный цвет счетчика добавленных товаров");
         assertEquals(1, productsPage.getCartCounterValue(), "Счетчик добавленных товаров в корзину работает некорректно");
