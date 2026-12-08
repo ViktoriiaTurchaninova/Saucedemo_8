@@ -3,10 +3,11 @@ package tests;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import pages.LoginPage;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static utils.TestData.PASSWORD;
+import static utils.TestData.STANDARD_USER;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class LoginTest extends BaseTest {
@@ -15,9 +16,9 @@ public class LoginTest extends BaseTest {
     @DisplayName("Авторизация с валидными данными")
     @Order(2)
     @Tag("Positive")
-    public void authorizationWithStandardValidUsername() {
+    public void authorizationWithStandardValidUsernameTest() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(STANDARD_USER, PASSWORD);
         assertTrue(productsPage.titleIsVisible());
         assertEquals("Products", productsPage.getTitleText(), "Текст заголовка не совпадает с ожидаемым");
         assertTrue(productsPage.getCurrentUrl().contains("inventory.html"));
@@ -35,7 +36,7 @@ public class LoginTest extends BaseTest {
             "test@gmail.com,  secret_sauce, 'Epic sadface: Username and password do not match any user in this service'",
             "standard_user,   qwerty123,    'Epic sadface: Username and password do not match any user in this service'"
     })
-    public void userLogin(String username, String password, String expectedErrorMessage) {
+    public void userLoginTest(String username, String password, String expectedErrorMessage) {
         loginPage.open();
         loginPage.login(username, password);
         assertTrue(loginPage.errorMessageIsVisible());
