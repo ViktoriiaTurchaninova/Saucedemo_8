@@ -4,9 +4,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import user.UserFactory;
 
+import static enums.TitleNaming.CARTS;
+import static enums.TitleNaming.PRODUCTS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static user.UserFactory.withStandardPermission;
 import static utils.TestData.*;
 
 public class CartTest extends BaseTest {
@@ -14,7 +18,7 @@ public class CartTest extends BaseTest {
     @BeforeEach
     public void loginUser() {
         loginPage.open();
-        loginPage.login(STANDARD_USER, PASSWORD);
+        loginPage.login(withStandardPermission());
     }
 
     @Test
@@ -27,7 +31,7 @@ public class CartTest extends BaseTest {
         productsPage.openCart();
 
         assertTrue(cartPage.titleIsVisible());
-        assertEquals("Your Cart", cartPage.getTextTitle(), "Неверный текст заголовка страницы");
+        assertEquals(CARTS.getDisplayName(), cartPage.getTextTitle(), "Неверный текст заголовка страницы");
         assertTrue(cartPage.getCurrentUrl().contains("cart.html"));
         assertTrue(cartPage.getProductsNames().equals(goodsList));
     }

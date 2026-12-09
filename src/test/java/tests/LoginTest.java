@@ -4,10 +4,10 @@ import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import static enums.TitleNaming.PRODUCTS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static utils.TestData.PASSWORD;
-import static utils.TestData.STANDARD_USER;
+import static user.UserFactory.withStandardPermission;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class LoginTest extends BaseTest {
@@ -18,9 +18,9 @@ public class LoginTest extends BaseTest {
     @Tag("Positive")
     public void authorizationWithStandardValidUsernameTest() {
         loginPage.open();
-        loginPage.login(STANDARD_USER, PASSWORD);
+        loginPage.login(withStandardPermission());
         assertTrue(productsPage.titleIsVisible());
-        assertEquals("Products", productsPage.getTitleText(), "Текст заголовка не совпадает с ожидаемым");
+        assertEquals(PRODUCTS.getDisplayName(), productsPage.getTitleText(), "Текст заголовка не совпадает с ожидаемым");
         assertTrue(productsPage.getCurrentUrl().contains("inventory.html"));
     }
 
@@ -29,17 +29,19 @@ public class LoginTest extends BaseTest {
     @Order(1)
     @Tag("Negative")
     @CsvSource({
-            "locked_out_user, secret_sauce, 'Epic sadface: Sorry, this user has been locked out.'",
-            "'',              secret_sauce, 'Epic sadface: Username is required'",
-            "standard_user,   '',           'Epic sadface: Password is required'",
-            "'',              '',           'Epic sadface: Username is required'",
-            "test@gmail.com,  secret_sauce, 'Epic sadface: Username and password do not match any user in this service'",
-            "standard_user,   qwerty123,    'Epic sadface: Username and password do not match any user in this service'"
+            "locked_out_user, secret_sauce, LOCKED_USER",
+            "'',              secret_sauce, USERNAME_REQUIRED",
+            "standard_user,   '',           PASSWORD_REQUIRED",
+            "'',              '',           USERNAME_REQUIRED",
+            "test@gmail.com,  secret_sauce, UNREGISTERED_USER",
+            "standard_user,   qwerty123,    UNREGISTERED_USER"
     })
-    public void userLoginTest(String username, String password, String expectedErrorMessage) {
+    public void userLoginTest(String username, String password, expectedErrorMessage) {
         loginPage.open();
         loginPage.login(username, password);
         assertTrue(loginPage.errorMessageIsVisible());
-        assertEquals(expectedErrorMessage, loginPage.getErrorMessageText(), "Неверный текст сообщения об ошибке");
+        assertEquals(expectedErrorMessage.getDisplayMsg, loginPage.getErrorMessageText(), "Неверный текст сообщения об ошибке");
     }
+
+    //Я запуталась как убрать в этом тесте хардкод..
 }

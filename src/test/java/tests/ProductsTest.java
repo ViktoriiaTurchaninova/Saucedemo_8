@@ -7,15 +7,15 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static user.UserFactory.withStandardPermission;
 import static utils.TestData.*;
 
 public class ProductsTest extends BaseTest {
 
-
     @BeforeEach
     public void loginUser() {
         loginPage.open();
-        loginPage.login(STANDARD_USER, PASSWORD);
+        loginPage.login(withStandardPermission());
     }
 
     @Test
