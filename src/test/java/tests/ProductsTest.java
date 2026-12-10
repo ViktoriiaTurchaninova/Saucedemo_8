@@ -5,6 +5,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
+import static enums.Colors.RED;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.withStandardPermission;
@@ -23,9 +24,11 @@ public class ProductsTest extends BaseTest {
     @Tag("Positive")
     public void addOneProductToCartTest() {
         productsPage.addProductToCart(PRODUCT_1);
-        assertTrue(productsPage.cartCounterIsVisible());
-        assertEquals("rgba(226, 35, 26, 1)", productsPage.getCounterColor(), "Неверный цвет счетчика добавленных товаров");
-        assertEquals(1, productsPage.getCartCounterValue(), "Счетчик добавленных товаров в корзину работает некорректно");
+        assertTrue(productsPage.cartCounterIsVisible(), "Счетчик товаров отсутствует");
+        assertEquals(RED.getRgba(), productsPage.getCounterColor(),
+                "Неверный цвет счетчика добавленных товаров");
+        assertEquals(1, productsPage.getCartCounterValue(),
+                "Счетчик добавленных товаров в корзину работает некорректно");
     }
 
     @Test
@@ -35,7 +38,8 @@ public class ProductsTest extends BaseTest {
         for (String goods : goodsList) {
             productsPage.addProductToCart(goods);
         }
-        assertTrue(productsPage.cartCounterIsVisible());
-        assertEquals(goodsList.size(), productsPage.getCartCounterValue(), "Счетчик добавленных товаров в корзину работает некорректно");
+        assertTrue(productsPage.cartCounterIsVisible(), "Счетчик товаров отсутствует");
+        assertEquals(goodsList.size(), productsPage.getCartCounterValue(),
+                "Счетчик добавленных товаров в корзину работает некорректно");
     }
 }

@@ -16,4 +16,11 @@ public class UserFactory {
                 PropertyReader.getProperty("saucedemo.password")
         );
     }
+
+    public static User withInvalidPermission() {
+        return new User(
+                PropertyReader.getProperty("saucedemo.invalidUser"),
+                PropertyReader.getProperty("saucedemo.invalidPassword")
+        );
+    }
 }
