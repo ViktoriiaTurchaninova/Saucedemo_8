@@ -1,9 +1,14 @@
 package pages;
 
+import org.junit.jupiter.params.provider.Arguments;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import user.User;
+import user.UserFactory;
 
-import static pages.BasePage.BASE_URL;
+import java.util.stream.Stream;
+
+import static enums.ErrorMessage.*;
 
 public class LoginPage extends BasePage {
     private final By usernameLocator = By.cssSelector(DATA_TEST_PATTERN.formatted("username"));
@@ -17,6 +22,12 @@ public class LoginPage extends BasePage {
 
     public void open() {
         driver.get(BASE_URL);
+    }
+
+    public void login(User user) {
+        driver.findElement(usernameLocator).sendKeys(user.getLogin());
+        driver.findElement(passwordLocator).sendKeys(user.getPassword());
+        driver.findElement(loginButtonLocator).click();
     }
 
     public void login(String username, String password) {
