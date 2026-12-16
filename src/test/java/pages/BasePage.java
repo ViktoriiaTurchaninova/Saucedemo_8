@@ -1,7 +1,12 @@
 package pages;
 
+import lombok.Getter;
+
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
+import utils.AllureScreenshotExtension;
 import utils.PropertyReader;
 
 import java.time.Duration;
@@ -9,6 +14,7 @@ import java.time.Duration;
 public abstract class BasePage {
     public static final String BASE_URL = PropertyReader.getProperty("saucedemo.url");
     public static final String DATA_TEST_PATTERN = "[data-test='%s']";
+    @Getter
     protected WebDriver driver;
     protected WebDriverWait wait;
 

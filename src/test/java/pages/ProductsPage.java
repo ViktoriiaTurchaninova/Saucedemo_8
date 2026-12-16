@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -15,37 +16,47 @@ public class ProductsPage extends BasePage {
         super(driver);
     }
 
+    @Step("Проверяем, что заголовок отображается на странице")
     public boolean titleIsVisible() {
         wait.until(ExpectedConditions.visibilityOfElementLocated(titleLocator));
         return driver.findElement(titleLocator).isDisplayed();
     }
 
+    @Step("Проверяем текст заголовка")
     public String getTitleText() {
         return driver.findElement(titleLocator).getText();
     }
 
+    @Step("Проверяем текущий URL")
     public String getCurrentUrl() {
         return driver.getCurrentUrl();
     }
 
-    public void addProductToCart(String goodsName) {
+    @Step("Добавляем продукты в корзину")
+    public ProductsPage addProductToCart(String goodsName) {
         By addToCartButton = By.xpath(ADD_TO_CART.formatted(goodsName));
         driver.findElement(addToCartButton).click();
+        return this;
     }
 
+    @Step("Проверяем корректность работы счетчика добавленных товаров в коризну")
     public int getCartCounterValue() {
         return Integer.parseInt(driver.findElement(cartCountLocator).getText());
     }
 
+    @Step("Проверяем, что счетчик товаров отображается на странице")
     public boolean cartCounterIsVisible() {
         return driver.findElement(cartCountLocator).isDisplayed();
     }
 
+    @Step("Проверяем цвет счетчика товаров")
     public String getCounterColor() {
         return driver.findElement(cartCountLocator).getCssValue("background-color");
     }
 
-    public void openCart() {
+    @Step("Открываем корзину")
+    public CartPage openCart() {
         driver.findElement(cartLocator).click();
+        return new CartPage(driver);
     }
 }
