@@ -1,5 +1,6 @@
 package tests;
 
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -18,6 +19,7 @@ public class BaseTest {
 
     private static final ThreadLocal<WebDriver> DRIVER =
             new ThreadLocal<>();
+    protected SoftAssertions softly;
     LoginPage loginPage;
     ProductsPage productsPage;
     CartPage cartPage;
@@ -28,6 +30,7 @@ public class BaseTest {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("start-maximized");
         //options.addArguments("headless");
+        softly = new SoftAssertions();
 
         WebDriver driver = new ChromeDriver(options);
         DRIVER.set(driver);
@@ -52,5 +55,7 @@ public class BaseTest {
                 DRIVER.remove();
             }
         }
+
+        softly.assertAll();
     }
 }

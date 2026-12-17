@@ -1,7 +1,6 @@
 package tests;
 
 import io.qameta.allure.*;
-import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -12,7 +11,6 @@ import static enums.ButtonNaming.REMOVE;
 import static enums.Colors.*;
 import static enums.PageUrl.CART;
 import static enums.TitleNaming.CARTS;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.withStandardPermission;
 import static utils.TestData.*;
@@ -35,8 +33,7 @@ public class CartTest extends BaseTest {
     @Tag("Positive")
     @Severity(SeverityLevel.BLOCKER)
     public void addAllProductsToCart() {
-        System.out.println("Login correct thread: " + Thread.currentThread().getId());
-        SoftAssertions softly = new SoftAssertions();
+        System.out.println("Check that all added items are in the cart: " + Thread.currentThread().getId());
 
         for (String goods : goodsList) {
             productsPage.addProductToCart(goods);
@@ -55,7 +52,6 @@ public class CartTest extends BaseTest {
         softly.assertThat(cartPage.getProductsNames().equals(goodsList))
                 .as("Список товаров в корзине не соотвествует ожидаемому")
                 .isTrue();
-        softly.assertAll();
     }
 
     @Test
@@ -63,7 +59,7 @@ public class CartTest extends BaseTest {
     @Tag("Positive")
     @Severity(SeverityLevel.CRITICAL)
     public void checkRemoveButtonForAllProductsTest() {
-        System.out.println("Login correct thread: " + Thread.currentThread().getId());
+        System.out.println("Verify that the Remove button is present for each added product in the car: " + Thread.currentThread().getId());
         for (String goods : goodsList) {
             productsPage.addProductToCart(goods);
         }
@@ -79,8 +75,7 @@ public class CartTest extends BaseTest {
     @Tag("Positive")
     @Severity(SeverityLevel.NORMAL)
     public void checkRemoveButtonTest() {
-        System.out.println("Login correct thread: " + Thread.currentThread().getId());
-        SoftAssertions softly = new SoftAssertions();
+        System.out.println("Button remove correct thread: " + Thread.currentThread().getId());
 
         productsPage.addProductToCart(PRODUCT_1)
                 .openCart();
@@ -97,7 +92,6 @@ public class CartTest extends BaseTest {
         softly.assertThat(cartPage.getColorBorderRemoveButton(PRODUCT_1))
                 .as("Неверный цвет границы кнопки Remove")
                 .isEqualTo(RED.getRgba());
-        softly.assertAll();
     }
 
     @Test
@@ -105,8 +99,7 @@ public class CartTest extends BaseTest {
     @Tag("Positive")
     @Severity(SeverityLevel.CRITICAL)
     public void checkCheckoutButtonTest() {
-        System.out.println("Login correct thread: " + Thread.currentThread().getId());
-        SoftAssertions softly = new SoftAssertions();
+        System.out.println("Button Checkout correct thread: " + Thread.currentThread().getId());
 
         productsPage.addProductToCart(PRODUCT_3)
                 .openCart();
@@ -123,6 +116,5 @@ public class CartTest extends BaseTest {
         softly.assertThat(cartPage.getColorTextCheckOutButton())
                 .as("Неверный цвет текста кнопки Checkout")
                 .isEqualTo(BLACK.getRgba());
-        softly.assertAll();
     }
 }

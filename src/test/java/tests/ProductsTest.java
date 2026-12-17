@@ -1,7 +1,6 @@
 package tests;
 
 import io.qameta.allure.*;
-import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -29,8 +28,7 @@ public class ProductsTest extends BaseTest {
     @Tag("Positive")
     @Severity(SeverityLevel.BLOCKER)
     public void addOneProductToCartTest() {
-        System.out.println("Login correct thread: " + Thread.currentThread().getId());
-        SoftAssertions softly = new SoftAssertions();
+        System.out.println("Product added in the cart: " + Thread.currentThread().getId());
 
         productsPage.addProductToCart(PRODUCT_1);
 
@@ -43,7 +41,6 @@ public class ProductsTest extends BaseTest {
         softly.assertThat(productsPage.getCartCounterValue())
                 .as("Счетчик добавленных товаров в корзину работает некорректно")
                 .isEqualTo(1);
-        softly.assertAll();
     }
 
     @Test
@@ -51,8 +48,7 @@ public class ProductsTest extends BaseTest {
     @Tag("Positive")
     @Severity(SeverityLevel.CRITICAL)
     public void addAllProductsToCartTest() {
-        System.out.println("Login correct thread: " + Thread.currentThread().getId());
-        SoftAssertions softly = new SoftAssertions();
+        System.out.println("Products added in the cart: " + Thread.currentThread().getId());
 
         for (String goods : goodsList) {
             productsPage.addProductToCart(goods);
@@ -64,6 +60,5 @@ public class ProductsTest extends BaseTest {
         softly.assertThat(productsPage.getCartCounterValue())
                 .as("Счетчик добавленных товаров в корзину работает некорректно")
                 .isEqualTo(goodsList.size());
-        softly.assertAll();
     }
 }

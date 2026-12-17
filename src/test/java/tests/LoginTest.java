@@ -2,7 +2,6 @@ package tests;
 
 import enums.ErrorMessage;
 import io.qameta.allure.*;
-import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -34,7 +33,6 @@ public class LoginTest extends BaseTest {
     @Issue("PRCY6-98")
     public void authorizationWithStandardValidUsernameTest() {
         System.out.println("Login correct thread: " + Thread.currentThread().getId());
-        SoftAssertions softly = new SoftAssertions();
 
         loginPage.open()
                 .setLoginInput(withStandardPermission())
@@ -50,7 +48,6 @@ public class LoginTest extends BaseTest {
         softly.assertThat(productsPage.getCurrentUrl().contains(INVENTORY.getPageUrl()))
                 .as("Текущий URL не содержит ожидаемый путь" + INVENTORY.getPageUrl())
                 .isTrue();
-        softly.assertAll();
     }
 
     @DisplayName("Авторизация с невалидным логином или паролем")
@@ -60,8 +57,7 @@ public class LoginTest extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     @MethodSource("incorrectData")
     public void userLoginTest(User user, ErrorMessage expectedErrorMessage) {
-        System.out.println("Login correct thread: " + Thread.currentThread().getId());
-        SoftAssertions softly = new SoftAssertions();
+        System.out.println("Login incorrect thread: " + Thread.currentThread().getId());
 
         loginPage.open();
         loginPage.login(user);
@@ -72,7 +68,6 @@ public class LoginTest extends BaseTest {
         softly.assertThat(loginPage.getErrorMessageText())
                 .as("Неверный текст сообщения об ошибке")
                 .isEqualTo(expectedErrorMessage.getDisplayMsg());
-        softly.assertAll();
     }
 
     static Stream<Arguments> incorrectData() {
