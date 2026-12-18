@@ -29,7 +29,7 @@ public class BaseTest {
         System.setProperty("webdriver.chrome.driver", "src/test/resources/yandexdriver.exe");
         ChromeOptions options = new ChromeOptions();
         options.addArguments("start-maximized");
-        //options.addArguments("headless");
+        options.addArguments("headless");
         softly = new SoftAssertions();
 
         WebDriver driver = new ChromeDriver(options);
