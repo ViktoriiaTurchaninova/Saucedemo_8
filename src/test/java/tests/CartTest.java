@@ -1,5 +1,6 @@
 package tests;
 
+import io.qameta.allure.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -10,38 +11,55 @@ import static enums.ButtonNaming.REMOVE;
 import static enums.Colors.*;
 import static enums.PageUrl.CART;
 import static enums.TitleNaming.CARTS;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static user.UserFactory.withStandardPermission;
 import static utils.TestData.*;
 
+@Epic("Интернет-магазин Saucedemo")
+@Feature("Корзина товаров")
+@Owner("Турчанинова Виктория, turchaninova.va@gmail.com")
 public class CartTest extends BaseTest {
 
     @BeforeEach
     public void loginUser() {
-        loginPage.open();
-        loginPage.login(withStandardPermission());
+        loginPage.open()
+                .setLoginInput(withStandardPermission())
+                .setPasswordInput(withStandardPermission())
+                .login();
     }
 
     @Test
     @DisplayName("Проверка наличия всех добавленных товаров в корзину")
     @Tag("Positive")
+    @Severity(SeverityLevel.BLOCKER)
     public void addAllProductsToCart() {
+        System.out.println("Check that all added items are in the cart: " + Thread.currentThread().getId());
+
         for (String goods : goodsList) {
             productsPage.addProductToCart(goods);
         }
         productsPage.openCart();
 
-        assertTrue(cartPage.titleIsVisible());
-        assertEquals(CARTS.getDisplayName(), cartPage.getTextTitle(), "Неверный текст заголовка страницы");
-        assertTrue(cartPage.getCurrentUrl().contains(CART.getPageUrl()));
-        assertTrue(cartPage.getProductsNames().equals(goodsList));
+        softly.assertThat(cartPage.titleIsVisible())
+                .as("Заголовок не отображается на странице")
+                .isTrue();
+        softly.assertThat(cartPage.getTextTitle())
+                .as("Неверный текст заголовка страницы")
+                .isEqualTo(CARTS.getDisplayName());
+        softly.assertThat(cartPage.getCurrentUrl().contains(CART.getPageUrl()))
+                .as("Текущий URL страницы не соответствует ожидаемому")
+                .isTrue();
+        softly.assertThat(cartPage.getProductsNames().equals(goodsList))
+                .as("Список товаров в корзине не соотвествует ожидаемому")
+                .isTrue();
     }
 
     @Test
     @DisplayName("Проверка наличия кнопки Remove у каждого добавленного товара в корзину")
     @Tag("Positive")
+    @Severity(SeverityLevel.CRITICAL)
     public void checkRemoveButtonForAllProductsTest() {
+        System.out.println("Verify that the Remove button is present for each added product in the car: " + Thread.currentThread().getId());
         for (String goods : goodsList) {
             productsPage.addProductToCart(goods);
         }
@@ -55,32 +73,48 @@ public class CartTest extends BaseTest {
     @Test
     @DisplayName("Проверка отображения и визуала кнопки Remove")
     @Tag("Positive")
+    @Severity(SeverityLevel.NORMAL)
     public void checkRemoveButtonTest() {
-        productsPage.addProductToCart(PRODUCT_1);
-        productsPage.openCart();
+        System.out.println("Button remove correct thread: " + Thread.currentThread().getId());
 
-        assertTrue(cartPage.removeButtonIsVisible(PRODUCT_1));
-        assertEquals(REMOVE.getButtonName(), cartPage.getTextRemoveButton(PRODUCT_1),
-                "Неверный текст кнопки Remove");
-        assertEquals(WHITE.getRgba(), cartPage.getColorBackgroundRemoveButton(PRODUCT_1),
-                "Неверный цвет заливки кнопки Remove");
-        assertEquals(RED.getRgba(), cartPage.getColorBorderRemoveButton(PRODUCT_1),
-                "Неверный цвет границы кнопки Remove");
+        productsPage.addProductToCart(PRODUCT_1)
+                .openCart();
+
+        softly.assertThat(cartPage.removeButtonIsVisible(PRODUCT_1))
+                .as("Кнопка Remove отсутствует на странице")
+                .isTrue();
+        softly.assertThat(cartPage.getTextRemoveButton(PRODUCT_1))
+                .as("Неверный текст кнопки Remove")
+                .isEqualTo(REMOVE.getButtonName());
+        softly.assertThat(cartPage.getColorBackgroundRemoveButton(PRODUCT_1))
+                .as("Неверный цвет заливки кнопки Remove")
+                .isEqualTo(WHITE.getRgba());
+        softly.assertThat(cartPage.getColorBorderRemoveButton(PRODUCT_1))
+                .as("Неверный цвет границы кнопки Remove")
+                .isEqualTo(RED.getRgba());
     }
 
     @Test
-    @DisplayName("Проверка отображениея и визуала кнопки Checkout")
+    @DisplayName("Проверка отображения и визуала кнопки Checkout")
     @Tag("Positive")
+    @Severity(SeverityLevel.CRITICAL)
     public void checkCheckoutButtonTest() {
-        productsPage.addProductToCart(PRODUCT_3);
-        productsPage.openCart();
+        System.out.println("Button Checkout correct thread: " + Thread.currentThread().getId());
 
-        assertTrue(cartPage.checkoutButtonIsVisible(), "Кнопка Checkout отсутствует");
-        assertEquals(GREEN.getRgba(), cartPage.getColorBackgroundCheckOutButton(),
-                "Неверный цвет заливки кнопки Checkout");
-        assertEquals(CHECKOUT.getButtonName(), cartPage.getTextCheckoutButton(),
-                "Неверный текст кнопки Checkout");
-        assertEquals(BLACK.getRgba(), cartPage.getColorTextCheckOutButton(),
-                "Неверный цвет текста кнопки Checkout");
+        productsPage.addProductToCart(PRODUCT_3)
+                .openCart();
+
+        softly.assertThat(cartPage.checkoutButtonIsVisible())
+                .as("Кнопка Checkout отсутствует")
+                .isTrue();
+        softly.assertThat(cartPage.getColorBackgroundCheckOutButton())
+                .as("Неверный цвет заливки кнопки Checkout")
+                .isEqualTo(GREEN.getRgba());
+        softly.assertThat(cartPage.getTextCheckoutButton())
+                .as("Неверный текст кнопки Checkout")
+                .isEqualTo(CHECKOUT.getButtonName());
+        softly.assertThat(cartPage.getColorTextCheckOutButton())
+                .as("Неверный цвет текста кнопки Checkout")
+                .isEqualTo(BLACK.getRgba());
     }
 }
